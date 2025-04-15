@@ -76,7 +76,7 @@ export const projects = [
     des: "A responsive Nike-themed landing page built with React.js, Tailwind CSS and Vite which showcases a mordern design.",
     img: "/pr2.png",
     iconLists: ["/vite.svg", "/re.svg", "/tail.svg", "/js.svg"],
-    link: "/https://nike-landing-page-rho-three.vercel.app/",
+    link: "https://nike-landing-page-rho-three.vercel.app/",
   },
   {
     id: 2,
@@ -84,7 +84,7 @@ export const projects = [
     des: "Explore the possiblities of AI with Brainwave. An AI-powered productivity tool built with React.js, Tailwind CSS and Vite.",
     img: "/pr1.png",
     iconLists: ["/vite.svg", "/tail.svg", "/js.svg"],
-    link: "/https://brain-ai-zeta.vercel.app/",
+    link: "https://brain-ai-zeta.vercel.app/",
   },
   {
     id: 3,
@@ -100,7 +100,7 @@ export const projects = [
     des: "Recreated the Apple iPhone 15 Pro website, combining GSAP animations and Three.js 3D effects..",
     img: "/p4.svg",
     iconLists: ["/next.svg", "/tail.svg", "/js.svg", "/three.svg", "/gsap.svg"],
-    link: "/https://iphone15-clone-eight.vercel.app/",
+    link: "https://iphone15-clone-eight.vercel.app/",
   },
 ];
 
