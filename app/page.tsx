@@ -1,31 +1,40 @@
-"use client";
-
-import { navItems } from "@/data";
-
-import Hero from "@/components/Hero";
-import Grid from "@/components/Grid";
-import Footer from "@/components/Footer";
-import Clients from "@/components/Clients";
-import Approach from "@/components/Approach";
-import Experience from "@/components/Experience";
-import RecentProjects from "@/components/RecentProjects";
-import { FloatingNav } from "@/components/ui/FloatingNavbar";
-
-const Home = () => {
+import Header from "@/components/layout/Header";
+import Hero from "@/components/sections/Hero";
+import About from "@/components/sections/About";
+import Expertise from "@/components/sections/Expertise";
+import Projects from "@/components/sections/Projects";
+import Approach from "@/components/sections/Approach";
+import Contact from "@/components/sections/Contact";
+import { brand } from "@/data/brand";
+export default function Home() {
   return (
-    <main className="relative bg-black-100 flex justify-center items-center flex-col overflow-hidden mx-auto sm:px-10 px-5">
-      <div className="max-w-7xl w-full">
-        <FloatingNav navItems={navItems} />
+    <div className="professional-portfolio">
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
+      <Header />
+      <main id="main-content" className="brand-container" tabIndex={-1}>
         <Hero />
-        <Grid />
-        <RecentProjects />
-        <Clients />
-        <Experience />
+        <Projects />
+        <Expertise />
+        <About />
         <Approach />
-        <Footer />
-      </div>
-    </main>
+      </main>
+      <Contact />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Person",
+            name: brand.name,
+            jobTitle: "Software Developer",
+            description: brand.description,
+            sameAs: [brand.github, brand.linkedin],
+            knowsAbout: brand.competencies.flatMap((item) => item.skills),
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
+    </div>
   );
-};
-
-export default Home;
+}
