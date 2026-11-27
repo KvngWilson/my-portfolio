@@ -1,3 +1,10 @@
+[![Portfolio CI](https://github.com/KvngWilson/my-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/KvngWilson/my-portfolio/actions/workflows/ci.yml)
+
+![Next.js](https://img.shields.io/badge/Next.js-16-black)
+![React](https://img.shields.io/badge/React-19-61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6)
+![Node.js](https://img.shields.io/badge/Node.js-24-339933)
+
 # Wilson Ezebuiro — Professional Portfolio
 
 Next.js 16 / React 19 / TypeScript portfolio focused on software development, backend engineering, enterprise applications and cloud-native technologies.
