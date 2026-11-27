@@ -1,0 +1,91 @@
+name: Portfolio CI
+
+on:
+    push:
+        branches:
+            - main
+
+    pull_request:
+        branches:
+            - main
+
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+concurrency:
+    group: ${{ github.workflow }}-${{ github.ref }}
+    cancel-in-progress: true
+
+env:
+    NODE_VERSION: "24"
+    NEXT_TELEMETRY_DISABLED: "1"
+    CI: true
+
+jobs:
+    quality:
+        name: Code Quality & Build
+        runs-on: ubuntu-latest
+        timeout-minutes: 15
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v6
+              with:
+                  persist-credentials: false
+
+            - name: Set up Node.js
+              uses: actions/setup-node@v6
+              with:
+                  node-version: ${{ env.NODE_VERSION }}
+                  cache: npm
+                  cache-dependency-path: package-lock.json
+
+            - name: Display environment information
+              run: |
+                  node --version
+                  npm --version
+
+            - name: Install dependencies
+              run: npm ci
+
+            - name: Run ESLint
+              run: npm run lint
+
+            - name: Generate Next.js types
+              run: npx next typegen
+
+            - name: TypeScript validation
+              run: npm run typecheck
+
+            - name: Run automated tests
+              run: npm run test --if-present
+
+            - name: Build production application
+              run: npm run build
+              env:
+                  NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+
+    security:
+        name: Dependency Security Audit
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+
+        steps:
+            - name: Checkout repository
+              uses: actions/checkout@v6
+              with:
+                  persist-credentials: false
+
+            - name: Set up Node.js
+              uses: actions/setup-node@v6
+              with:
+                  node-version: ${{ env.NODE_VERSION }}
+                  cache: npm
+
+            - name: Audit production dependencies
+              run: npm audit --omit=dev --audit-level=high
+
+            - name: Audit development dependencies
+              run: npm audit --audit-level=critical
