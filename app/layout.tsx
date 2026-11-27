@@ -1,36 +1,48 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-
 import "./globals.css";
-import { ThemeProvider } from "./provider";
+import { brand } from "@/data/brand";
 
-const inter = Inter({ subsets: ["latin"] });
+const title = `${brand.name} | Software Developer & Backend Engineering`;
+const rawUrl = process.env.NEXT_PUBLIC_SITE_URL;
+let siteUrl: URL | undefined;
+if (rawUrl) {
+  try {
+    const candidate = new URL(rawUrl);
+    if (candidate.protocol === "https:" || candidate.protocol === "http:")
+      siteUrl = candidate;
+  } catch {
+    /* Leave canonical metadata unset until configured. */
+  }
+}
 
 export const metadata: Metadata = {
-  title: "Wilson's Portfolio",
-  description: "Modern & Minimal Portfolio",
+  title,
+  description: brand.description,
+  authors: [{ name: brand.name }],
+  ...(siteUrl ? { metadataBase: siteUrl, alternates: { canonical: "/" } } : {}),
+  openGraph: {
+    title,
+    description: brand.description,
+    type: "website",
+    locale: "en_CA",
+    siteName: `${brand.name} – Portfolio`,
+    ...(siteUrl ? { url: "/" } : {}),
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description: brand.description,
+  },
+  robots: { index: true, follow: true },
+  icons: { icon: "/brand-icon.svg" },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="icon" href="/jsm-logo.png" sizes="any" />
-      </head>
-      <body className={inter.className}>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem
-          disableTransitionOnChange
-        >
-          {children}
-        </ThemeProvider>
-      </body>
+    <html lang="en-CA">
+      <body>{children}</body>
     </html>
   );
 }
